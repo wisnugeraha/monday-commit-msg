@@ -19,9 +19,23 @@ def emit():
         f.write(LINE + "\n")
 
 
+def confirm():
+    """Re-read /output/entry.txt and exit 1 on mismatch."""
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        content = f.read()
+    if content != LINE + "\n":
+        raise SystemExit("confirm failed: /output/entry.txt does not match LINE")
+
+
+def report():
+    print(f"entry: {len(LINE)} chars (max {MAX})")
+
+
 def main():
     gate()
     emit()
+    confirm()
+    report()
 
 
 if __name__ == "__main__":
